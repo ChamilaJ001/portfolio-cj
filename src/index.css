@@ -19,6 +19,7 @@
   --color-accent: #ff6b4a;    /* coral: hover on primary button, focus ring, one stat */
   --color-accent-soft: rgb(255 107 74 / 0.12);
   --color-ok: #4ade80;        /* availability dot */
+  --color-on-accent: #140a07; /* text on the coral accent */
 
   --radius-card: 22px;
   --radius-shot: 10px;
