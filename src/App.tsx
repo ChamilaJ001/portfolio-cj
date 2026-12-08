@@ -3,6 +3,8 @@ import { Footer } from '@/components/layout/Footer'
 import { Nav } from '@/components/layout/Nav'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { Kit } from '@/kit/Kit'
+import { Hero } from '@/sections/Hero'
+import { ToolStrip } from '@/sections/ToolStrip'
 
 // TEMPORARY: /?kit shows the component kit. Remove with src/kit/.
 const showKit = typeof window !== 'undefined' && window.location.search.includes('kit')
@@ -20,9 +22,8 @@ export default function App() {
             <Kit />
           ) : (
             <>
-              <div className="wrap flex min-h-[80vh] items-center">
-                <p className="text-label">Hero goes here</p>
-              </div>
+              <Hero />
+              <ToolStrip />
               {placeholders.map((id) => (
                 <section key={id} id={id} className="wrap min-h-screen border-t border-line pt-24">
                   <p className="text-label">#{id}</p>

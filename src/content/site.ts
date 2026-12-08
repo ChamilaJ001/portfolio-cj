@@ -50,7 +50,11 @@ export const hero = {
   headline: ["Software engineer", "building web apps,", "dashboards and AI features."], // last line is muted
   intro:
     "I’m Chamila. I build products end to end, from the first screen to working code: web apps, dashboards, websites, mobile apps and AI features.",
+  primaryCta: { label: "View projects", href: "#projects" },
+  secondaryCta: { label: "Get in touch", href: "#contact" },
 };
+
+export const toolsLabel = "Tools I use";
 
 export const tools = [
   "React", "TypeScript", "Vite", "Next.js", "Tailwind CSS", "shadcn/ui", "Node.js", "Express",

@@ -35,7 +35,7 @@ export function Nav() {
           aria-hidden="true"
           className={`absolute inset-0 bg-bg/80 backdrop-blur-md transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0'}`}
         />
-        <div className="wrap relative flex h-[72px] items-center gap-6">
+        <div className="wrap relative flex h-[72px] items-center gap-4 lg:gap-6">
           <Logo />
           <span className="grow" />
           <nav aria-label="Main" className="hidden gap-1 rounded-full border border-line bg-s1 p-1 md:flex">
@@ -46,7 +46,7 @@ export function Nav() {
                   key={link.id}
                   href={link.href}
                   aria-current={on ? 'location' : undefined}
-                  className={`relative inline-flex h-[34px] items-center rounded-full px-4 text-sm font-medium transition-colors duration-250 ${on ? 'text-tx' : 'text-tx-2 hover:text-tx'}`}
+                  className={`relative inline-flex h-[34px] items-center rounded-full px-3 text-sm lg:px-4 font-medium transition-colors duration-250 ${on ? 'text-tx' : 'text-tx-2 hover:text-tx'}`}
                 >
                   {on && (
                     <motion.span

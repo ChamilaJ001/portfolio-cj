@@ -27,7 +27,7 @@ export function SplitHeadline({ lines, as: Tag = 'h1', mutedLast = false, inView
             <motion.span
               custom={i}
               variants={lineRise}
-              className={`inline-block ${mutedLast && i === lines.length - 1 ? 'text-tx-3' : ''}`}
+              className={`inline-block text-balance ${mutedLast && i === lines.length - 1 ? 'text-tx-3' : ''}`}
             >
               {line}
             </motion.span>
