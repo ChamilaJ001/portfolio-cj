@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chamila Jayasinghe — Software engineer</title>
+<link rel="stylesheet" href="./pf2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pf" style="min-height: 6200px">
+<dc-import name="Nav" active="home" hint-size="100%,72px"></dc-import>
+<section style="padding: 72px 0 0">
+<div class="wrap">
+<div class="row wr fade" style="gap: 10px">
+<span class="pill"><span class="dot"></span>Available for new projects</span>
+<span class="pill hide-m">Sri Lanka · GMT+5:30</span>
+</div>
+<h1 class="d1x" style="margin-top: 28px; max-width: 1040px"><span class="mask"><span class="rise d1">Software engineer</span></span> <span class="mask"><span class="rise d2">building web apps,</span></span> <span class="mask"><span class="rise d3" style="color: var(--tx3)">dashboards and AI features.</span></span></h1>
+<div class="row sp wr" style="gap: 28px; margin-top: 32px; align-items: flex-end">
+<p class="lead up d5" style="max-width: 560px">I’m Chamila. I build products end to end, from the first screen to working code: web apps, dashboards, websites, mobile apps and AI features.</p>
+<div class="row wr up d6" style="gap: 10px">
+<a class="btn btn-pri" href="#projects">View projects<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+<a class="btn btn-sec" href="#contact">Get in touch</a>
+</div>
+</div>
+</div>
+<div class="fade d8" style="margin-top: 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; overflow: hidden" aria-label="Tools I use">
+<div class="mq mono t3" style="font-size: 14px">
+<sc-for list="{{stack}}" as="s" hint-placeholder-count="20"><span class="row" style="gap: 48px; white-space: nowrap">{{s}}<span style="color: var(--line-2)">✦</span></span></sc-for>
+</div>
+</div>
+</section>
+
+<section id="projects" style="padding: 96px 0 40px">
+<div class="wrap">
+<div class="row sp wr" style="gap: 24px; align-items: flex-end; margin-bottom: 32px">
+<div class="col" style="gap: 10px">
+<span class="mono t3">Work</span>
+<h2 class="h2">Projects <span class="t3">({{count}})</span></h2>
+</div>
+<div class="row wr" role="tablist" aria-label="Filter projects" style="gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button class="{{f.cls}}" type="button" role="tab" aria-selected="{{f.sel}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.n}}</b></button></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px" class="g-m1">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="6">
+<a class="card up" href="{{p.url}}" target="_blank" rel="noopener" aria-label="{{p.name}}, opens {{p.linkText}} in a new tab" style="animation-delay: {{p.delay}}">
+<div class="cover" style="background: {{p.bg}}">
+<sc-if value="{{p.isShot}}" hint-placeholder-val="{{ true }}"><div class="shot"><img src="{{p.img}}" alt="{{p.alt}}" loading="lazy"></div></sc-if>
+<sc-if value="{{p.isWeb}}" hint-placeholder-val="{{ false }}">
+<div class="sk">
+<div class="row" style="gap: 6px"><i style="width: 22px; height: 22px; background: {{p.ac}}"></i><i style="width: 70px; height: 10px"></i><span class="grow"></span><i style="width: 40px; height: 10px"></i><i style="width: 40px; height: 10px"></i><i style="width: 56px; height: 22px; background: {{p.ac}}; border-radius: 99px"></i></div>
+<div class="row" style="gap: 10px; flex: 1; align-items: stretch">
+<div class="col" style="gap: 8px; flex: 1.3; justify-content: center"><span style="font-size: 22px; font-weight: 700; letter-spacing: -.03em; color: #111">{{p.name}}</span><i style="height: 8px; width: 90%"></i><i style="height: 8px; width: 70%"></i><i style="height: 20px; width: 84px; background: {{p.ac}}; border-radius: 99px; margin-top: 6px"></i></div>
+<i style="flex: 1; background: {{p.ac}}; opacity: .85; border-radius: 8px"></i>
+</div>
+<div class="row" style="gap: 8px"><i style="flex: 1; height: 38px"></i><i style="flex: 1; height: 38px"></i><i style="flex: 1; height: 38px"></i></div>
+</div>
+</sc-if>
+<sc-if value="{{p.isApp}}" hint-placeholder-val="{{ false }}">
+<div class="phone"><div style="background: {{p.ac}}">
+<span style="font-size: 15px; font-weight: 700; letter-spacing: -.02em; color: #111">{{p.name}}</span>
+<i style="display: block; height: 70px; border-radius: 12px; background: rgba(0,0,0,.14)"></i>
+<i style="display: block; height: 8px; width: 80%; border-radius: 4px; background: rgba(0,0,0,.18)"></i>
+<i style="display: block; height: 8px; width: 60%; border-radius: 4px; background: rgba(0,0,0,.18)"></i>
+<i style="display: block; height: 44px; border-radius: 10px; background: rgba(255,255,255,.6)"></i>
+<i style="display: block; height: 44px; border-radius: 10px; background: rgba(255,255,255,.6)"></i>
+</div></div>
+</sc-if>
+<span class="view">{{p.cta}}<svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</div>
+<div class="cbody">
+<div class="row sp" style="gap: 12px"><h3 class="h3">{{p.name}}</h3><span class="mono t3">{{p.year}}</span></div>
+<p class="t2">{{p.desc}}</p>
+<div class="row wr" style="gap: 6px; margin-top: 4px"><sc-for list="{{p.tags}}" as="t" hint-placeholder-count="3"><span class="tag">{{t}}</span></sc-for></div>
+<div class="row sp" style="gap: 12px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line)"><span class="row mono t2" style="gap: 8px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>{{p.linkText}}</span><span class="row" style="gap: 6px; font-size: 14px; font-weight: 500">{{p.cta}}<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="about" style="padding: 100px 0 40px">
+<div class="wrap">
+<div class="col" style="gap: 10px; margin-bottom: 32px"><span class="mono t3">About</span><h2 class="h2">A bit about me</h2></div>
+<div style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px" class="g-m1">
+<div class="box col" style="padding: 36px; gap: 20px">
+<div class="row" style="gap: 16px">
+<span style="width: 64px; height: 64px; border-radius: 50%; background: var(--s3); border: 1px dashed var(--line-2); display: grid; place-items: center; font-weight: 600; font-size: 20px" aria-label="Photo placeholder">CJ</span>
+<div class="col"><span class="h3" style="font-size: 20px">Chamila Jayasinghe</span><span class="t3 sm">Software engineer · Founder, Altrio Labs</span></div>
+</div>
+<p class="lead" style="color: var(--tx)">I build web apps, dashboards and mobile apps, from the first screen to the working product.</p>
+<p class="t2">This year I started Altrio Labs, a small software company whose first product is an ERP. I’m now going deeper into AI engineering with Python, LangChain and LangGraph, building assistants that live inside a product, explain themselves and ask before they act.</p>
+<div class="row wr" style="gap: 10px; margin-top: 6px"><a class="btn btn-sec sm" href="#cv"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a><a class="btn btn-sec sm" href="https://github.com/"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></div>
+</div>
+<div class="col" style="gap: 24px">
+<div class="box col" style="padding: 28px; gap: 16px">
+<span class="mono t3">What I do</span>
+<div class="col" style="gap: 14px">
+<div class="row" style="gap: 14px; align-items: flex-start"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--s3); display: grid; place-items: center; flex: none"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></span><div class="col"><b style="font-weight: 600">Web apps</b><span class="t3 sm">React, TypeScript, Next.js, Vite</span></div></div>
+<div class="row" style="gap: 14px; align-items: flex-start"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--s3); display: grid; place-items: center; flex: none"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><div class="col"><b style="font-weight: 600">Back-end</b><span class="t3 sm">Node.js, Express, REST APIs</span></div></div>
+<div class="row" style="gap: 14px; align-items: flex-start"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--ac-soft); color: var(--ac); display: grid; place-items: center; flex: none"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></span><div class="col"><b style="font-weight: 600">AI features</b><span class="t3 sm">Python, LangChain, LangGraph, OpenAI API</span></div></div>
+<div class="row" style="gap: 14px; align-items: flex-start"><span style="width: 36px; height: 36px; border-radius: 10px; background: var(--s3); display: grid; place-items: center; flex: none"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg></span><div class="col"><b style="font-weight: 600">Mobile apps</b><span class="t3 sm">Capacitor, React Native, Expo</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="padding: 100px 0 60px">
+<div class="wrap">
+<div class="box" style="padding: 64px 56px; position: relative; overflow: hidden">
+<div class="col" style="gap: 20px; position: relative; max-width: 760px">
+<span class="pill" style="align-self: flex-start"><span class="dot"></span>Taking projects from January 2027</span>
+<h2 class="d1x" style="font-size: clamp(40px, 5.4vw, 72px)">Have a project in mind?<br><span class="t3">Let’s build it.</span></h2>
+<p class="lead">A web app, a dashboard, a mobile app or an AI feature for a product you already have. Tell me what you’re working on.</p>
+<div class="row wr" style="gap: 10px; margin-top: 8px">
+<a class="btn btn-pri" href="mailto:hello@chamila.dev"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"/></svg>hello@chamila.dev</a>
+<button class="btn btn-sec" type="button" onClick="{{copy}}" aria-live="polite"><sc-if value="{{copied}}" hint-placeholder-val="{{ false }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></sc-if><sc-if value="{{notCopied}}" hint-placeholder-val="{{ true }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></sc-if>{{copyLabel}}</button>
+<a class="btn btn-sec" href="https://www.linkedin.com/"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>LinkedIn</a>
+</div>
+</div>
+<p aria-hidden="true" style="position: absolute; right: -20px; bottom: -48px; font-size: 260px; font-weight: 700; letter-spacing: -.06em; line-height: 1; color: var(--s2); margin: 0" class="hide-m">CJ</p>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,240px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const f = st.f || 'all';
+    const all = [
+      { name: 'Conduit', year: '2026', kind: 'shot', bg: '#2a1a10', img: './images/conduit.jpg', alt: 'Conduit order management overview', cats: ['dash', 'ai'],
+        desc: 'Order management system for a brand selling on five channels, with an AI assistant that flags stockouts, fraud and late parcels.', tags: ['Dashboard', 'AI assistant', '14 screens'] },
+      { name: 'Keel', year: '2026', kind: 'shot', bg: '#1c1a30', img: './images/keel.jpg', alt: 'Keel CRM home in dark mode', cats: ['dash', 'ai'],
+        desc: 'A calm CRM for small sales teams: pipeline, inbox, meetings and a morning brief that spots deals going quiet.', tags: ['Dashboard', 'CRM', 'Light + dark'] },
+      { name: 'Laurel & Vale', year: '2026', kind: 'shot', bg: '#13241a', img: './images/laurel-vale.jpg', alt: 'Laurel and Vale real estate home page', cats: ['web'],
+        desc: 'Premium real estate website for an Australian agency, with listings, advanced filters and map search.', tags: ['Website', 'Real estate', 'Animated'] },
+      { name: 'Tessera', year: '2026', kind: 'shot', bg: '#1b2114', img: './images/tessera.jpg', alt: 'Tessera finance overview in dark mode', cats: ['dash', 'ai'],
+        desc: 'Finance operations run by five AI agents, with a person approving every decision that moves money.', tags: ['Dashboard', 'AI agents', 'Redesign'] },
+      { name: 'Heyday', year: '2026', kind: 'shot', bg: '#151b38', img: './images/heyday.jpg', alt: 'Heyday events studio home page', cats: ['web'],
+        desc: 'A bold, colourful website for an events studio, with case studies, services and an enquiry flow.', tags: ['Website', 'Events', 'Mobile'] },
+      { name: 'Driftwatch', year: '2026', kind: 'shot', bg: '#10202f', img: './images/driftwatch.jpg', alt: 'Driftwatch disruption dashboard', cats: ['dash'],
+        desc: 'Shipment disruption management for freight teams: incidents, hub health and a live network map.', tags: ['Dashboard', 'Logistics', 'Redesign'] },
+      { name: 'Altrio Labs ERP', url: 'https://altriolabs.com', linkText: 'altriolabs.com', year: '2026', kind: 'web', bg: '#1d1d21', ac: '#3f3f46', cats: ['product'],
+        desc: 'The first product of my software company, Altrio Labs.', tags: ['My product', 'ERP'] },
+      { name: 'altriolabs.com', url: 'https://altriolabs.com', linkText: 'altriolabs.com', year: '2026', kind: 'web', bg: '#06214d', ac: '#0166f8', cats: ['web', 'product'],
+        desc: 'Website for Altrio Labs, built with Next.js and shadcn/ui.', tags: ['Website', 'Next.js'] },
+      { name: 'StrataPages', url: 'https://stratapages.com.au', linkText: 'stratapages.com.au', year: '2026', kind: 'web', bg: '#121d4a', ac: '#3b5fe8', cats: ['web'],
+        desc: 'Redesign of an Australian directory that connects strata managers with trades.', tags: ['Website', 'Redesign'] },
+      { name: 'Sweat Stacks', url: 'https://play.google.com/store', linkText: 'Google Play', cta: 'Get the app', year: '2026', kind: 'app', bg: '#242c0b', ac: '#d7f45a', cats: ['mobile', 'product'],
+        desc: 'My Android app on Google Play, built from React code with Capacitor.', tags: ['Android', 'Capacitor'] },
+      { name: 'Me and Marp', year: '2026', kind: 'app', bg: '#2e1b15', ac: '#f2a184', cats: ['mobile', 'ai'],
+        desc: 'Client prototype for an AI-assisted speech therapy platform, moving to React Native.', tags: ['Client work', 'AI', 'Expo'] },
+      { name: 'TINT Studio', year: '2026', kind: 'web', bg: '#14184a', ac: '#5b66ff', cats: ['web', 'ai'],
+        desc: 'Clothing store where you upload a photo and AI tries the outfit on you, with a 360° view.', tags: ['E-commerce', 'AI try-on'] }
+    ];
+    const defs = [['all', 'All'], ['dash', 'Dashboards'], ['web', 'Websites'], ['ai', 'AI'], ['mobile', 'Mobile'], ['product', 'My products']];
+    const filters = defs.map(([id, label]) => ({ label, n: id === 'all' ? all.length : all.filter((p) => p.cats.includes(id)).length, cls: 'tab' + (id === f ? ' on' : ''), sel: id === f ? 'true' : 'false', pick: () => this.setState({ f: id }) }));
+    const items = all.filter((p) => f === 'all' || p.cats.includes(f)).map((p, i) => ({
+      ...p, url: p.url || '#', linkText: p.linkText || 'Live demo', cta: p.cta || (p.url ? 'Visit site' : 'View live'), isShot: p.kind === 'shot', isWeb: p.kind === 'web', isApp: p.kind === 'app',
+      delay: (0.05 + i * 0.05).toFixed(2) + 's'
+    }));
+    const tools = ['React', 'TypeScript', 'Vite', 'Next.js', 'Tailwind CSS', 'shadcn/ui', 'Node.js', 'Express', 'Python', 'LangChain', 'LangGraph', 'OpenAI API', 'Capacitor', 'React Native', 'Expo', 'Framer Motion'];
+    return {
+      items, filters, count: items.length, stack: tools.concat(tools),
+      copied: !!st.copied, notCopied: !st.copied, copyLabel: st.copied ? 'Copied' : 'Copy email',
+      copy: () => { this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1800); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

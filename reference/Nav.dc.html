@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nav — Chamila Jayasinghe</title>
+<link rel="stylesheet" href="./pf2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pf">
+<header style="position: relative; z-index: 5">
+<div class="wrap nav">
+<a class="logo" href="Main.dc.html"><i>CJ</i><span>Chamila Jayasinghe</span></a>
+<span class="grow"></span>
+<nav class="navlinks hide-m" aria-label="Main">
+<a class="nl {{c_home}}" href="Main.dc.html">Home</a>
+<a class="nl {{c_projects}}" href="{{hProjects}}">Projects</a>
+<a class="nl" href="{{hAbout}}">About</a>
+<a class="nl" href="{{hContact}}">Contact</a>
+</nav>
+<span class="grow"></span>
+<a class="btn btn-pri sm" href="{{hContact}}">Let’s talk<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</header>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","projects","about","contact"],"default":"home"},"$preview":{"width":1440,"height":72}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active || 'home';
+    const home = a === 'home';
+    return {
+      c_home: home ? 'on' : '', c_projects: a === 'projects' ? 'on' : '',
+      hProjects: home ? '#projects' : 'Main.dc.html', hAbout: home ? '#about' : 'Main.dc.html', hContact: home ? '#contact' : 'Main.dc.html'
+    };
+  }
+}
+
+</script>
+</body>
+</html>

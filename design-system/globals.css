@@ -1,0 +1,64 @@
+/* Chamila Jayasinghe portfolio — Tailwind CSS v4 theme. Copy to src/index.css.
+   Dark only. Near-black surfaces, off-white text, one coral accent. Geist + Geist Mono. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-bg: #0b0b0c;        /* page */
+  --color-s1: #131315;        /* cards, boxes, nav pill */
+  --color-s2: #1a1a1d;        /* tags, inputs, hover */
+  --color-s3: #222226;        /* icon tiles, active nav */
+  --color-line: #26262b;      /* borders */
+  --color-line-2: #34343a;    /* stronger borders, hover borders */
+  --color-tx: #f4f4f5;        /* primary text */
+  --color-tx-2: #b4b4bb;      /* secondary text */
+  --color-tx-3: #8b8b94;      /* muted text, labels (4.9:1 on bg) */
+  --color-accent: #ff6b4a;    /* coral: hover on primary button, focus ring, one stat */
+  --color-accent-soft: rgb(255 107 74 / 0.12);
+  --color-ok: #4ade80;        /* availability dot */
+
+  --radius-card: 22px;
+  --radius-shot: 10px;
+
+  --shadow-shot: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes ping-soft {
+    0% { opacity: 0.7; transform: scale(0.6); }
+    80%, 100% { opacity: 0; transform: scale(1.7); }
+  }
+}
+
+@layer base {
+  html { background: var(--color-bg); color-scheme: dark; }
+  body { @apply bg-bg font-sans text-tx antialiased; font-size: 16px; line-height: 1.55; }
+  ::selection { background: var(--color-accent); color: #140a07; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+}
+
+/* Type scale */
+@utility text-display { font-size: clamp(44px, 6.4vw, 84px); line-height: 1; font-weight: 600; letter-spacing: -0.045em; }
+@utility text-h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; }
+@utility text-h3 { font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+@utility text-lead { font-size: 19px; line-height: 1.55; color: var(--color-tx-2); }
+@utility text-label { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.01em; color: var(--color-tx-3); }
+
+/* Animated underline for text links */
+@utility link-underline {
+  position: relative;
+  &::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor;
+    transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease-out-soft); }
+  &:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
