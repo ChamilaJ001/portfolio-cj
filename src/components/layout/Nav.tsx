@@ -7,13 +7,11 @@ import { useActiveSection } from '@/lib/useActiveSection'
 import { Logo } from './Logo'
 import { MobileMenu } from './MobileMenu'
 
-const sectionIds = nav.links.map((l) => l.id).filter((id) => id !== 'top')
-
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
-  const active = useActiveSection(sectionIds, 'top')
+  const active = useActiveSection('top')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)

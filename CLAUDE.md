@@ -33,7 +33,7 @@ src/
   components/layout/         Nav, MobileMenu, Footer, SmoothScroll
   components/ui/             Button, Pill, StatusDot, Tag, FilterTab, IconTile, SplitHeadline, Marquee
   components/projects/       ProjectGrid, ProjectCard, ProjectCover (image | web skeleton | phone skeleton)
-  sections/                  Hero, ToolStrip, Projects, About, Contact
+  sections/                  Hero, ToolStrip, Projects, About, Experience, Contact
 public/projects/             screenshots
 ```
 

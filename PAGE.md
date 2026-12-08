@@ -23,6 +23,9 @@ Two columns (7/5):
 - Left box: 64px avatar (photo if `profile.photo`, else dashed circle with initials) + name + role; lead in `tx`; body in `tx-2`; buttons "Download CV" and "GitHub".
 - Right box: eyebrow "What I do" and four rows of icon tile + title + detail from `about.skills`.
 
+## 5b. Experience (`#experience`)
+Eyebrow "Experience", H2 "Where I’ve worked". One box listing `experience.jobs` newest first, rows split by 1px lines: dates (mono) and location on the left (200px column ≥ 768 px, stacked above below it); role (20px/600), company (linked with ↗ when `companyUrl` is set), optional summary and tags on the right. Not in the nav, which highlights no link while this section is in view.
+
 ## 6. Contact (`#contact`)
 One large box (64px × 56px padding): availability pill, display headline in two lines (second muted), body, then buttons: primary mailto with the email, "Copy email" (copies, then shows "Copied" with a check), "LinkedIn". Huge faint "CJ" letters in `s2` sit in the bottom-right corner (decorative, hidden on mobile).
 

@@ -31,23 +31,31 @@ export const profile = {
   name: "Chamila Jayasinghe",
   initials: "CJ",
   title: "Software engineer",
-  company: { name: "Altrio Labs", url: "https://altriolabs.com", role: "Founder" },
+  company: {
+    name: "Altrio Labs",
+    url: "https://altriolabs.com",
+    role: "Founder",
+  },
   location: "Sri Lanka",
   timezone: "GMT+5:30",
-  email: "hello@chamila.dev", // TODO: your real email
+  email: "official.chamilaj@gmail.com",
   available: true,
-  availabilityNote: "Taking projects from January 2027",
+  availabilityNote: "Available for new projects",
   links: {
-    github: "https://github.com/", // TODO: your profile
-    linkedin: "https://www.linkedin.com/", // TODO: your profile
-    cv: "/cv.pdf", // TODO: put your CV at public/cv.pdf
+    github: "https://github.com/ChamilaJ001",
+    linkedin: "https://www.linkedin.com/in/chamila-jayasinghe/",
+    cv: "/cv.pdf",
   },
-  photo: null as string | null, // TODO: e.g. "/me.jpg" in public/
+  photo: "/me.jpeg",
 };
 
 export const hero = {
   pills: ["Available for new projects", "Based in Sri Lanka · GMT+5:30"],
-  headline: ["Software engineer", "building web apps,", "dashboards and AI features."], // last line is muted
+  headline: [
+    "Software engineer",
+    "building web apps,",
+    "dashboards and AI features.",
+  ], // last line is muted
   intro:
     "I’m Chamila. I build products end to end, from the first screen to working code: web apps, dashboards, websites, mobile apps and AI features.",
   primaryCta: { label: "View projects", href: "#projects" },
@@ -57,8 +65,20 @@ export const hero = {
 export const toolsLabel = "Tools I use";
 
 export const tools = [
-  "React", "TypeScript", "Vite", "Next.js", "Tailwind CSS", "shadcn/ui", "Node.js", "Express",
-  "Python", "LangChain", "LangGraph", "OpenAI API", "Capacitor", "React Native", "Expo", "Framer Motion",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "shadcn/ui",
+  "Node.js",
+  "Express",
+  "Python",
+  "LangChain",
+  "LangGraph",
+  "Wordpress",
+  "React Native",
+  "Expo",
+  "Framer Motion",
 ];
 
 export const filters: { id: "all" | Category; label: string }[] = [
@@ -67,7 +87,6 @@ export const filters: { id: "all" | Category; label: string }[] = [
   { id: "web", label: "Websites" },
   { id: "ai", label: "AI" },
   { id: "mobile", label: "Mobile" },
-  { id: "product", label: "My products" },
 ];
 
 export const projectsSection = {
@@ -86,95 +105,208 @@ export const projectsSection = {
     page: (n: number) => `Page ${n}`,
   },
   /** Card link label for screen readers */
-  opensLabel: (name: string, where: string) => `${name}, opens ${where} in a new tab`,
+  opensLabel: (name: string, where: string) =>
+    `${name}, opens ${where} in a new tab`,
   comingSoonSeparator: " · ",
 };
 
 export const projects: Project[] = [
   {
-    slug: "conduit", name: "Conduit", year: "2026",
-    description: "Order management system for a brand selling on five channels, with an AI assistant that flags stockouts, fraud and late parcels.",
-    tags: ["Dashboard", "AI assistant", "14 screens"], categories: ["dash", "ai"],
-    coverBg: "#2a1a10", cover: { kind: "image", src: "/projects/conduit.jpg", alt: "Conduit order management overview" },
-    url: null, // TODO: live demo URL
+    slug: "keel",
+    name: "Keel",
+    year: "2026",
+    description:
+      "A calm CRM for small sales teams: pipeline, inbox, meetings and a morning brief that spots deals going quiet.",
+    tags: ["Dashboard", "CRM", "Light + dark"],
+    categories: ["dash", "ai"],
+    coverBg: "#1c1a30",
+    cover: {
+      kind: "image",
+      src: "/projects/keel.jpg",
+      alt: "Keel CRM home in dark mode",
+    },
+    url: "https://keel-crm.netlify.app",
   },
   {
-    slug: "keel", name: "Keel", year: "2026",
-    description: "A calm CRM for small sales teams: pipeline, inbox, meetings and a morning brief that spots deals going quiet.",
-    tags: ["Dashboard", "CRM", "Light + dark"], categories: ["dash", "ai"],
-    coverBg: "#1c1a30", cover: { kind: "image", src: "/projects/keel.jpg", alt: "Keel CRM home in dark mode" },
-    url: null, // TODO
+    slug: "heyday",
+    name: "Heyday",
+    year: "2026",
+    description:
+      "A bold, colourful website for an events studio, with case studies, services and an enquiry flow.",
+    tags: ["Website", "Events", "Mobile"],
+    categories: ["web"],
+    coverBg: "#151b38",
+    cover: {
+      kind: "image",
+      src: "/projects/heyday.jpg",
+      alt: "Heyday events studio home page",
+    },
+    url: "https://heyday-events.netlify.app/",
   },
   {
-    slug: "laurel-vale", name: "Laurel & Vale", year: "2026",
-    description: "Premium real estate website for an Australian agency, with listings, advanced filters and map search.",
-    tags: ["Website", "Real estate", "Animated"], categories: ["web"],
-    coverBg: "#13241a", cover: { kind: "image", src: "/projects/laurel-vale.jpg", alt: "Laurel and Vale real estate home page" },
-    url: null, // TODO
+    slug: "laurel-vale",
+    name: "Laurel & Vale",
+    year: "2026",
+    description:
+      "Premium real estate website for an Australian agency, with listings, advanced filters and map search.",
+    tags: ["Website", "Real estate"],
+    categories: ["web"],
+    coverBg: "#13241a",
+    cover: {
+      kind: "image",
+      src: "/projects/laurel-vale.png",
+      alt: "Laurel and Vale real estate home page",
+    },
+    url: "https://laurel-vale.netlify.app/",
   },
   {
-    slug: "tessera", name: "Tessera", year: "2026",
-    description: "Finance operations run by five AI agents, with a person approving every decision that moves money.",
-    tags: ["Dashboard", "AI agents", "Redesign"], categories: ["dash", "ai"],
-    coverBg: "#1b2114", cover: { kind: "image", src: "/projects/tessera.jpg", alt: "Tessera finance overview in dark mode" },
-    url: null, // TODO
+    slug: "tessera",
+    name: "Tessera",
+    year: "2026",
+    description:
+      "Finance operations run by five AI agents, with a person approving every decision that moves money.",
+    tags: ["Dashboard", "AI agents"],
+    categories: ["dash", "ai"],
+    coverBg: "#1b2114",
+    cover: {
+      kind: "image",
+      src: "/projects/tessera.jpg",
+      alt: "Tessera finance overview in dark mode",
+    },
+    url: "https://tessera-agents.netlify.app",
   },
   {
-    slug: "heyday", name: "Heyday", year: "2026",
-    description: "A bold, colourful website for an events studio, with case studies, services and an enquiry flow.",
-    tags: ["Website", "Events", "Mobile"], categories: ["web"],
-    coverBg: "#151b38", cover: { kind: "image", src: "/projects/heyday.jpg", alt: "Heyday events studio home page" },
-    url: null, // TODO
+    slug: "conduit",
+    name: "Conduit",
+    year: "2026",
+    description:
+      "Order management system for a brand selling on five channels, with an AI assistant that flags stockouts, fraud and late parcels.",
+    tags: ["Dashboard", "AI assistant"],
+    categories: ["dash", "ai"],
+    coverBg: "#2a1a10",
+    cover: {
+      kind: "image",
+      src: "/projects/conduit.jpg",
+      alt: "Conduit order management overview",
+    },
+    url: "https://conduit-oms.netlify.app",
   },
   {
-    slug: "driftwatch", name: "Driftwatch", year: "2026",
-    description: "Shipment disruption management for freight teams: incidents, hub health and a live network map.",
-    tags: ["Dashboard", "Logistics", "Redesign"], categories: ["dash"],
-    coverBg: "#10202f", cover: { kind: "image", src: "/projects/driftwatch.jpg", alt: "Driftwatch disruption dashboard" },
-    url: null, // TODO
+    slug: "lumio-learning",
+    name: "Lumio Learning",
+    year: "2026",
+    description:
+      "Online course platform for a learning company, with courses, quizzes and a dashboard.",
+    tags: ["E-Learning", "Students"],
+    categories: ["web", "ai"],
+    coverBg: "#06214d",
+    cover: {
+      kind: "image",
+      src: "/projects/lumio.png",
+      alt: "Lumio Learning app",
+    },
+    url: "https://lumio-learning.netlify.app",
   },
   {
-    slug: "altrio-erp", name: "Altrio Labs ERP", year: "2026",
+    slug: "driftwatch",
+    name: "Driftwatch",
+    year: "2026",
+    description:
+      "Shipment disruption management for freight teams: incidents, hub health and a live network map.",
+    tags: ["Dashboard", "Logistics"],
+    categories: ["dash"],
+    coverBg: "#10202f",
+    cover: {
+      kind: "image",
+      src: "/projects/driftwatch.jpg",
+      alt: "Driftwatch disruption dashboard",
+    },
+    url: "https://driftwatch-logistics.netlify.app",
+  },
+  {
+    slug: "hue-and-co",
+    name: "HUE & CO",
+    year: "2026",
+    description:
+      "Clothing store where you upload a photo and AI tries the outfit on you, with a 360° view.",
+    tags: ["E-commerce", "AI try-on"],
+    categories: ["web", "ai"],
+    coverBg: "#2a1a10",
+    cover: {
+      kind: "image",
+      src: "/projects/hue-co.png",
+      alt: "HUE & CO clothing store",
+    },
+    url: "https://hue-and-co.netlify.app/",
+  },
+  {
+    slug: "altrio-erp",
+    name: "Altrio Labs ERP",
+    year: "2026",
     description: "The first product of my software company, Altrio Labs.",
-    tags: ["My product", "ERP"], categories: ["product"],
-    coverBg: "#1d1d21", cover: { kind: "web", accent: "#3f3f46" },
-    url: "https://altriolabs.com",
+    tags: ["My product", "ERP"],
+    categories: ["dash"],
+    coverBg: "#06214d",
+    cover: {
+      kind: "image",
+      src: "/projects/altrio-erp.webp",
+      alt: "Altrio Labs ERP dashboard",
+    },
+    url: "https://www.altriolabs.com/products/altrio-erp",
   },
   {
-    slug: "altriolabs-site", name: "altriolabs.com", year: "2026",
-    description: "Website for Altrio Labs, built with Next.js and shadcn/ui.",
-    tags: ["Website", "Next.js"], categories: ["web", "product"],
-    coverBg: "#06214d", cover: { kind: "web", accent: "#0166f8" },
-    url: "https://altriolabs.com",
+    slug: "cfps",
+    name: "CFPS Law College",
+    year: "2025",
+    description:
+      "Official website for CfPS Law College in Sri Lanka, built from Wordpress.",
+    tags: ["Wordpress"],
+    categories: ["web", "product"],
+    coverBg: "#10202f",
+    cover: {
+      kind: "image",
+      src: "/projects/cfps.png",
+      alt: "CFPS Law College website",
+    },
+    url: "https://cfps.edu.lk/",
+    linkText: "Visit website",
+    cta: "Visit the site",
   },
   {
-    slug: "stratapages", name: "StrataPages", year: "2026",
-    description: "Redesign of an Australian directory that connects strata managers with trades.",
-    tags: ["Website", "Redesign"], categories: ["web"],
-    coverBg: "#121d4a", cover: { kind: "web", accent: "#3b5fe8" },
-    url: "https://stratapages.com.au",
+    slug: "sweat-stacks",
+    name: "Sweat Stacks",
+    year: "2025",
+    description:
+      "Sweat Stacks is fitness app based in Australia, built from React Native.",
+    tags: ["React Native", "Expo"],
+    categories: ["mobile", "product"],
+    coverBg: "#242c0b",
+    cover: {
+      kind: "image",
+      src: "/projects/sweatstacks.png",
+      alt: "Sweat Stacks app home screen",
+    },
+    url: "https://play.google.com/store/apps/details?id=com.joinforge.club",
+    linkText: "Google Play",
+    cta: "Get the app",
   },
   {
-    slug: "sweat-stacks", name: "Sweat Stacks", year: "2026",
-    description: "My Android app on Google Play, built from React code with Capacitor.",
-    tags: ["Android", "Capacitor"], categories: ["mobile", "product"],
-    coverBg: "#242c0b", cover: { kind: "app", accent: "#d7f45a" },
-    url: "https://play.google.com/store", // TODO: your app's Play Store link
-    linkText: "Google Play", cta: "Get the app",
-  },
-  {
-    slug: "me-and-marp", name: "Me and Marp", year: "2026",
-    description: "Client prototype for an AI-assisted speech therapy platform, moving to React Native.",
-    tags: ["Client work", "AI", "Expo"], categories: ["mobile", "ai"],
-    coverBg: "#2e1b15", cover: { kind: "app", accent: "#f2a184" },
-    url: null, // TODO
-  },
-  {
-    slug: "tint-studio", name: "TINT Studio", year: "2026",
-    description: "Clothing store where you upload a photo and AI tries the outfit on you, with a 360° view.",
-    tags: ["E-commerce", "AI try-on"], categories: ["web", "ai"],
-    coverBg: "#14184a", cover: { kind: "web", accent: "#5b66ff" },
-    url: null, // TODO
+    slug: "stratapages",
+    name: "Strata Pages",
+    year: "2025",
+    description:
+      "Stratapages mobile app based in Australia, built from React Native.",
+    tags: ["React Native", "Expo"],
+    categories: ["mobile", "product"],
+    coverBg: "#10202f",
+    cover: {
+      kind: "image",
+      src: "/projects/stratapages-app.png",
+      alt: "Strata Pages app home screen",
+    },
+    url: "https://apps.apple.com/lk/app/stratapages/id6749838733",
+    linkText: "App Store",
+    cta: "Get the app",
   },
 ];
 
@@ -186,15 +318,98 @@ export const about = {
   githubLabel: "GitHub",
   role: "Software engineer · Founder, Altrio Labs",
   lead: "I build web apps, dashboards and mobile apps, from the first screen to the working product.",
-  body:
-    "This year I started Altrio Labs, a small software company whose first product is an ERP. I’m now going deeper into AI engineering with Python, LangChain and LangGraph, building assistants that live inside a product, explain themselves and ask before they act.",
-  // icon: "layout" | "server" | "sparkles" | "smartphone"
+  body: "This year I started Altrio Labs, a small software company whose first product is an ERP. I’m now going deeper into AI engineering with Python, LangChain and LangGraph, building assistants that live inside a product, explain themselves and ask before they act.",
   skills: [
-    { icon: "layout", title: "Web apps", detail: "React, TypeScript, Next.js, Vite" },
-    { icon: "server", title: "Back-end", detail: "Node.js, Express, REST APIs" },
-    { icon: "sparkles", title: "AI features", detail: "Python, LangChain, LangGraph, OpenAI API", accent: true },
-    { icon: "smartphone", title: "Mobile apps", detail: "Capacitor, React Native, Expo" },
+    {
+      icon: "layout",
+      title: "Web apps",
+      detail: "React, Next.js, Wordpress, Tailwind CSS",
+    },
+    {
+      icon: "server",
+      title: "Back-end",
+      detail: "Node.js, Express, REST APIs",
+    },
+    {
+      icon: "sparkles",
+      title: "AI features",
+      detail: "Python, LangChain, LangGraph, OpenAI API",
+      accent: true,
+    },
+    {
+      icon: "smartphone",
+      title: "Mobile apps",
+      detail: "React Native, Expo, ios, Android",
+    },
   ],
+};
+
+export type Job = {
+  role: string;
+  company: string;
+  /** Optional: links the company name (opens in a new tab) */
+  companyUrl?: string;
+  location: string;
+  start: string;
+  /** null = current role, shown as experience.present */
+  end: string | null;
+  /** Optional one-line description of what you did there */
+  summary?: string;
+  /** Optional tags, e.g. the main tools */
+  tags?: string[];
+};
+
+/** Newest first. Add a summary and tags to any role to say more about it. */
+const jobs: Job[] = [
+  {
+    role: "Founder",
+    company: profile.company.name,
+    companyUrl: profile.company.url,
+    location: "Sri Lanka",
+    start: "2026",
+    end: null,
+    summary: "Started a small software company. Its first product is an ERP.",
+  },
+  {
+    role: "Software Engineer",
+    company: "Strata Pages",
+    companyUrl: "https://stratapages.com.au",
+    location: "Melbourne, Australia",
+    start: "Dec 2024",
+    end: null,
+    summary:
+      "Website and mobile app for an Australian property management platform.",
+  },
+  {
+    role: "Full Stack Developer",
+    company: "nextdrive.lk",
+    companyUrl: "https://nextdrive.lk",
+    location: "Colombo, Sri Lanka",
+    start: "Jul 2024",
+    end: "Dec 2024",
+  },
+  {
+    role: "Intern Software Engineer",
+    company: "Four Corners Lanka",
+    companyUrl: "https://fclanka.com/",
+    location: "Colombo, Sri Lanka",
+    start: "Dec 2023",
+    end: "Jul 2024",
+  },
+  {
+    role: "Web Developer",
+    company: "Faculty of Digital",
+    location: "Colombo, Sri Lanka",
+    start: "Jun 2023",
+    end: "Aug 2023",
+  },
+];
+
+export const experience = {
+  eyebrow: "Experience",
+  title: "Where I’ve worked",
+  present: "Now",
+  jobs,
 };
 
 export const contact = {
@@ -208,8 +423,8 @@ export const contact = {
 
 /** Search and social previews (index.html head tags are generated from this by vite.config.ts) */
 export const seo = {
-  siteUrl: "https://chamila.dev", // TODO: your real domain, no trailing slash
-  title: `${profile.name} — ${profile.title}`,
+  siteUrl: "https://portfolio.altriolabs.com/",
+  title: `${profile.name} | ${profile.title}`,
   description: hero.intro,
   ogImage: "/og.jpg", // 1200×630 in public/
   ogImageAlt: `${profile.name}, ${profile.title.toLowerCase()}`,
@@ -237,12 +452,16 @@ export const footer = {
     { label: "Email", href: `mailto:${profile.email}` },
   ],
   copyright: `© 2026 ${profile.name} · ${profile.location}`,
-  credit: "Designed and built with React + Vite",
+  credit: "",
 };
 
 /** Helpers */
 export const hostOf = (url: string) => new URL(url).host.replace(/^www\./, "");
-export const linkLabel = (p: Project) => p.linkText ?? (p.url ? hostOf(p.url) : "Live demo");
-export const ctaLabel = (p: Project) => p.cta ?? (p.url ? "Visit site" : "Coming soon");
+export const linkLabel = (p: Project) =>
+  p.linkText ?? (p.url ? hostOf(p.url) : "Live demo");
+export const ctaLabel = (p: Project) =>
+  p.cta ?? (p.url ? "Visit site" : "Coming soon");
 export const countFor = (id: "all" | Category) =>
-  id === "all" ? projects.length : projects.filter((p) => p.categories.includes(id)).length;
+  id === "all"
+    ? projects.length
+    : projects.filter((p) => p.categories.includes(id)).length;

@@ -1,18 +1,16 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Which of `ids` is in view: the last one crossing a band just below the
- * middle of the viewport. Returns `fallback` above the first section.
+ * Id of the page section in view: the last `main section[id]` crossing a band just below the
+ * middle of the viewport. Every section is watched, including ones without a nav link, so the
+ * nav highlights nothing (rather than a stale link) while such a section is in view.
+ * Returns `fallback` above the first section.
  */
-export function useActiveSection(ids: string[], fallback: string) {
+export function useActiveSection(fallback: string) {
   const [active, setActive] = useState(fallback)
-  const key = ids.join(',')
 
   useEffect(() => {
-    const els = key
-      .split(',')
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
+    const els = [...document.querySelectorAll<HTMLElement>('main section[id]')]
     if (els.length === 0) return
 
     const visible = new Set<string>()
@@ -30,7 +28,7 @@ export function useActiveSection(ids: string[], fallback: string) {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [key, fallback])
+  }, [fallback])
 
   return active
 }
