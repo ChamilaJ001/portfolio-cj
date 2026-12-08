@@ -70,6 +70,17 @@ export const filters: { id: "all" | Category; label: string }[] = [
   { id: "product", label: "My products" },
 ];
 
+export const projectsSection = {
+  eyebrow: "Work",
+  title: "Projects",
+  filterLabel: "Filter projects",
+  /** Read out by screen readers when the filter changes */
+  shown: (n: number) => `${n} ${n === 1 ? "project" : "projects"} shown`,
+  /** Card link label for screen readers */
+  opensLabel: (name: string, where: string) => `${name}, opens ${where} in a new tab`,
+  comingSoonSeparator: " · ",
+};
+
 export const projects: Project[] = [
   {
     slug: "conduit", name: "Conduit", year: "2026",

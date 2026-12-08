@@ -20,6 +20,8 @@
   --color-accent-soft: rgb(255 107 74 / 0.12);
   --color-ok: #4ade80;        /* availability dot */
   --color-on-accent: #140a07; /* text on the coral accent */
+  --color-ink: #111111;       /* placeholder covers: text, phone frame, skeleton bars (with /opacity) */
+  --color-paper: #ffffff;     /* placeholder covers: browser card, phone rows (with /opacity) */
 
   --radius-card: 22px;
   --radius-shot: 10px;

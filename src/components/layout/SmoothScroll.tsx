@@ -15,6 +15,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       lenis.current = new Lenis({ autoRaf: true })
     }
 
+    // Deep links such as #projects?f=ai have no matching id for the browser to jump to
+    if (window.location.hash.length > 1) {
+      scrollToHash(window.location.hash, lenis.current, { immediate: true, focus: false })
+    }
+
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const a = (e.target as Element | null)?.closest('a')
