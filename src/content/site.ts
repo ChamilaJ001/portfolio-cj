@@ -170,10 +170,16 @@ export const projects: Project[] = [
 ];
 
 export const about = {
+  eyebrow: "About",
+  title: "A bit about me",
+  skillsTitle: "What I do",
+  cvLabel: "Download CV",
+  githubLabel: "GitHub",
   role: "Software engineer · Founder, Altrio Labs",
   lead: "I build web apps, dashboards and mobile apps, from the first screen to the working product.",
   body:
     "This year I started Altrio Labs, a small software company whose first product is an ERP. I’m now going deeper into AI engineering with Python, LangChain and LangGraph, building assistants that live inside a product, explain themselves and ask before they act.",
+  // icon: "layout" | "server" | "sparkles" | "smartphone"
   skills: [
     { icon: "layout", title: "Web apps", detail: "React, TypeScript, Next.js, Vite" },
     { icon: "server", title: "Back-end", detail: "Node.js, Express, REST APIs" },
@@ -186,6 +192,19 @@ export const contact = {
   headline: "Have a project in mind?",
   headlineMuted: "Let’s build it.",
   body: "A web app, a dashboard, a mobile app or an AI feature for a product you already have. Tell me what you’re working on.",
+  copyLabel: "Copy email",
+  copiedLabel: "Copied",
+  linkedinLabel: "LinkedIn",
+};
+
+/** Search and social previews (index.html head tags are generated from this by vite.config.ts) */
+export const seo = {
+  siteUrl: "https://chamila.dev", // TODO: your real domain, no trailing slash
+  title: `${profile.name} — ${profile.title}`,
+  description: hero.intro,
+  ogImage: "/og.jpg", // 1200×630 in public/
+  ogImageAlt: `${profile.name}, ${profile.title.toLowerCase()}`,
+  locale: "en_GB",
 };
 
 /** Header and footer */
