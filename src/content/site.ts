@@ -173,6 +173,30 @@ export const contact = {
   body: "A web app, a dashboard, a mobile app or an AI feature for a product you already have. Tell me what you’re working on.",
 };
 
+/** Header and footer */
+export const nav = {
+  // id = the section id the link scrolls to and is highlighted for ("top" = page top)
+  links: [
+    { id: "top", label: "Home", href: "#top" },
+    { id: "projects", label: "Projects", href: "#projects" },
+    { id: "about", label: "About", href: "#about" },
+    { id: "contact", label: "Contact", href: "#contact" },
+  ],
+  cta: { label: "Let’s talk", href: "#contact" },
+  menuLabel: "Menu",
+};
+
+export const footer = {
+  links: [
+    { label: "GitHub", href: profile.links.github },
+    { label: "LinkedIn", href: profile.links.linkedin },
+    { label: profile.company.name, href: profile.company.url },
+    { label: "Email", href: `mailto:${profile.email}` },
+  ],
+  copyright: `© 2026 ${profile.name} · ${profile.location}`,
+  credit: "Designed and built with React + Vite",
+};
+
 /** Helpers */
 export const hostOf = (url: string) => new URL(url).host.replace(/^www\./, "");
 export const linkLabel = (p: Project) => p.linkText ?? (p.url ? hostOf(p.url) : "Live demo");

@@ -63,3 +63,16 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Page container: 1240px max, 32px sides (20px below 768px) */
+@utility wrap {
+  width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px;
+  @media (width >= 48rem) { padding-inline: 32px; }
+}
+
+@layer base {
+  /* Anchor targets clear the 72px sticky nav (native jumps, no-JS, deep links) */
+  [id] { scroll-margin-top: 72px; }
+  /* Sections focused after an anchor scroll don't draw a ring around the whole section */
+  [tabindex="-1"]:focus { outline: none; }
+}
