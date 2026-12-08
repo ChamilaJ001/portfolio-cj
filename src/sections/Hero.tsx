@@ -9,7 +9,7 @@ import { fade, fadeUp } from "@/lib/motion";
 
 /** Entrance: pills fade (0 s), headline lines rise 80 ms apart, intro (0.42 s) then buttons (0.56 s) fade up. */
 export function Hero() {
-  const [availablePill, locationPill] = hero.pills;
+  const [availablePill] = hero.pills;
 
   return (
     <section className="wrap pt-12 md:pt-[72px]">
