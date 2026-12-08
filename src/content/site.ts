@@ -74,8 +74,17 @@ export const projectsSection = {
   eyebrow: "Work",
   title: "Projects",
   filterLabel: "Filter projects",
-  /** Read out by screen readers when the filter changes */
-  shown: (n: number) => `${n} ${n === 1 ? "project" : "projects"} shown`,
+  /** Cards per page; pagination appears only when a filter has more than this */
+  perPage: 6,
+  /** Read out by screen readers when the filter or page changes */
+  shown: (n: number, page: number, pages: number) =>
+    `${n} ${n === 1 ? "project" : "projects"}${pages > 1 ? `, page ${page} of ${pages}` : " shown"}`,
+  pagination: {
+    label: "Project pages",
+    previous: "Previous",
+    next: "Next",
+    page: (n: number) => `Page ${n}`,
+  },
   /** Card link label for screen readers */
   opensLabel: (name: string, where: string) => `${name}, opens ${where} in a new tab`,
   comingSoonSeparator: " · ",
