@@ -10,7 +10,7 @@ It is **front-end only**: no backend, no CMS, no database. All content lives in 
 - `design-system/globals.css` — Tailwind v4 theme. Copy to `src/index.css`.
 - `design-system/motion.ts` — animation presets. Copy to `src/lib/motion.ts`.
 - `content/site.ts` — every word, link and project. Copy to `src/content/site.ts`.
-- `public/projects/*.jpg` — project screenshots. Copy to `public/projects/`.
+- `public/projects/*.jpg` — project screenshots. `npm run images` (runs before every build) makes the `-720.webp` / `-1440.webp` copies the cards use via `srcset`.
 - `reference/Main.dc.html` — the approved design as HTML. Open it in a browser (it loads `reference/pf2.css` and `reference/images/`) and match its layout, spacing and copy. Rebuild it with Tailwind and React; don't paste the HTML.
 
 ## Stack
@@ -19,7 +19,7 @@ It is **front-end only**: no backend, no CMS, no database. All content lives in 
 - **motion** (`motion/react`) for entrance, scroll and layout animations
 - **lenis** for smooth scrolling (anchor links scroll smoothly to sections)
 - **lucide-react** icons (stroke 1.8, 14–20 px)
-- Fonts: Geist and Geist Mono from Google Fonts (imported in `index.css`)
+- Fonts: Geist and Geist Mono from Google Fonts (preconnect + stylesheet `<link>` in `index.html`, not an `@import`, so they load in parallel)
 - No UI kit, no router (one page with anchor sections). Small hand-written components.
 
 ## Folder structure
@@ -46,5 +46,5 @@ public/projects/             screenshots
 - Accessible: one `h1`, landmarks (`header`, `main`, `footer`, `nav`), filter tabs as `role="tablist"` / `role="tab"` / `aria-selected`, visible focus rings (2px coral), contrast ≥ 4.5:1, `aria-live="polite"` on the copy-email button.
 - Motion respects `prefers-reduced-motion` (MotionConfig + the CSS rule in `index.css`). Animate only transform, opacity and clip-path.
 - Responsive: perfect at 1440, 1024, 768 and 390. Grid is 2 columns ≥ 768 px, 1 column below. Nav links collapse into a menu button below 768 px.
-- SEO: title, meta description, Open Graph and Twitter tags in `index.html`; `public/og.jpg` (1200×630); `Person` JSON-LD.
+- SEO: title, meta description, canonical, Open Graph, Twitter tags and `Person` JSON-LD are generated into `index.html` from `seo`/`profile` in `site.ts` by the `seoTags()` plugin in `vite.config.ts` (which also writes `robots.txt` and `sitemap.xml`); `public/og.jpg` (1200×630, source in `design-system/og-card.html`).
 - After each step run `npm run build` and `npm run lint` and fix every error. No `any`.

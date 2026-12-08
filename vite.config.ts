@@ -28,6 +28,23 @@ function seoTags(): Plugin {
 
   return {
     name: 'seo-tags',
+    // robots.txt and sitemap.xml use the same site URL
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *
+Allow: /
+
+Sitemap: ${seo.siteUrl}/sitemap.xml
+` })
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${url}</loc></url>
+</urlset>
+`,
+      })
+    },
     transformIndexHtml: () => [
       { tag: 'title', children: seo.title, injectTo: 'head' },
       meta({ name: 'description', content: seo.description }),

@@ -3,9 +3,12 @@ import { Tag } from '@/components/ui/Tag'
 import { ctaLabel, linkLabel, projectsSection, type Project } from '@/content/site'
 import { ProjectCover } from './ProjectCover'
 
+// content-visibility: the browser skips style/layout/paint for cards far off screen until they near the viewport.
+// Only the height is estimated; the width always comes from the grid.
 const card =
   'group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-s1 ' +
-  'transition-transform duration-500 ease-out-soft hover:-translate-y-1 focus-visible:-translate-y-1'
+  '[content-visibility:auto] [contain-intrinsic-block-size:auto_640px] ' +
+  'transition-transform duration-500 ease-out-soft motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1'
 
 /**
  * A project with a url links out in a new tab; one without is a plain <article>.
@@ -27,7 +30,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <ProjectCover project={project} />
         <span
           aria-hidden="true"
-          className="absolute top-[18px] right-[18px] inline-flex h-9 -translate-y-1.5 items-center gap-1.5 rounded-full bg-tx px-3.5 text-[13.5px] font-medium text-bg opacity-0 transition-[opacity,translate] duration-450 ease-out-soft group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+          className="absolute top-[18px] right-[18px] inline-flex h-9 -translate-y-1.5 items-center gap-1.5 rounded-full bg-tx px-3.5 text-[13.5px] font-medium text-bg opacity-0 transition-[opacity,translate] duration-450 ease-out-soft group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:translate-y-0"
         >
           {cta}
           {live && <ArrowUpRight size={14} strokeWidth={1.8} />}

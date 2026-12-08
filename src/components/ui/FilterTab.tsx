@@ -20,7 +20,8 @@ export function FilterTab({ label, count, active, className = '', ...rest }: Pro
       } ${className}`}
     >
       {label}
-      <span className="text-xs font-medium opacity-55">{count}</span>
+      {/* 70% (not 55%) keeps the count above 4.5:1 on both the active and idle tab */}
+      <span className="text-xs font-medium opacity-70">{count}</span>
     </button>
   )
 }

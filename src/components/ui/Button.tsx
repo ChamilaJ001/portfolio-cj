@@ -47,7 +47,7 @@ export function Button(props: Props) {
           size={16}
           strokeWidth={1.8}
           aria-hidden="true"
-          className="transition-transform duration-350 ease-out-soft group-hover:translate-x-[3px]"
+          className="transition-transform duration-350 ease-out-soft motion-safe:group-hover:translate-x-[3px]"
         />
       )}
     </>

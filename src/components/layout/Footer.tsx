@@ -15,7 +15,7 @@ export function Footer() {
                   key={link.label}
                   href={link.href}
                   {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-                  className="link-underline text-tx-2 transition-colors hover:text-tx"
+                  className="link-underline text-tx-2 transition-[color] hover:text-tx"
                 >
                   {link.label}
                 </a>

@@ -1,6 +1,6 @@
 /* Chamila Jayasinghe portfolio — Tailwind CSS v4 theme. Copy to src/index.css.
    Dark only. Near-black surfaces, off-white text, one coral accent. Geist + Geist Mono. */
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
+/* Geist + Geist Mono are loaded from Google Fonts in index.html (preconnect + stylesheet link, so they do not wait for this file). */
 @import "tailwindcss";
 
 @theme {

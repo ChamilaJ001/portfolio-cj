@@ -32,7 +32,6 @@ export function Contact() {
                 as="h2"
                 lines={[contact.headline, contact.headlineMuted]}
                 mutedLast
-                breakLines
                 inView
                 className="text-display text-[clamp(40px,5.4vw,72px)]"
               />
@@ -57,12 +56,12 @@ export function Contact() {
               </Button>
             </motion.div>
           </div>
-          <p
+          {/* Decorative initials drawn by CSS (not page text), so screen readers and contrast checks skip them */}
+          <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-5 -bottom-12 m-0 text-[260px] leading-none font-bold tracking-[-0.06em] text-s2 select-none max-md:hidden"
-          >
-            {profile.initials}
-          </p>
+            data-initials={profile.initials}
+            className="pointer-events-none absolute -right-5 -bottom-12 text-[260px] leading-none font-bold tracking-[-0.06em] text-s2 select-none before:content-[attr(data-initials)] max-md:hidden"
+          />
         </div>
       </div>
     </section>

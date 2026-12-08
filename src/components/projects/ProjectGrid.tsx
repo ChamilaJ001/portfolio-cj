@@ -16,7 +16,7 @@ export function ProjectGrid({ projects, id, labelledBy }: Props) {
   const revealed = useInView(ref, inView)
 
   return (
-    <div ref={ref} id={id} role="tabpanel" aria-labelledby={labelledBy} className="relative grid gap-6 md:grid-cols-2">
+    <div ref={ref} id={id} role="tabpanel" aria-labelledby={labelledBy} className="relative grid grid-cols-1 gap-6 md:grid-cols-2">
       <AnimatePresence mode="popLayout" initial={false}>
         {projects.map((project, i) => (
           <motion.div

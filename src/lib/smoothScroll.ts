@@ -18,7 +18,8 @@ export function scrollToHash(hash: string, lenis: Lenis | null, { immediate = fa
   const el = id && id !== 'top' ? document.getElementById(id) : null
   if (id && id !== 'top' && !el) return false
 
-  const top = el ? el.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT : 0
+  const targetTop = () => (el ? el.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT : 0)
+  const top = targetTop()
   const focusTarget = () => {
     if (!el || !focus) return
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
@@ -26,7 +27,17 @@ export function scrollToHash(hash: string, lenis: Lenis | null, { immediate = fa
   }
 
   if (lenis) {
-    lenis.scrollTo(top, { force: true, immediate, onComplete: focusTarget })
+    lenis.scrollTo(top, {
+      force: true,
+      immediate,
+      onComplete: () => {
+        // Cards render as the page scrolls past them (content-visibility), which can move the
+        // target a little; finish with a short correction if it did.
+        const corrected = targetTop()
+        if (Math.abs(corrected - window.scrollY) > 2) lenis.scrollTo(corrected, { force: true, duration: 0.4, onComplete: focusTarget })
+        else focusTarget()
+      },
+    })
   } else {
     window.scrollTo({ top, behavior: 'auto' })
     focusTarget()

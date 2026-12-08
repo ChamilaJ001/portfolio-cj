@@ -46,7 +46,7 @@ export function Nav() {
                   key={link.id}
                   href={link.href}
                   aria-current={on ? 'location' : undefined}
-                  className={`relative inline-flex h-[34px] items-center rounded-full px-3 text-sm lg:px-4 font-medium transition-colors duration-250 ${on ? 'text-tx' : 'text-tx-2 hover:text-tx'}`}
+                  className={`relative inline-flex h-[34px] items-center rounded-full px-3 text-sm lg:px-4 font-medium transition-[color] duration-250 ${on ? 'text-tx' : 'text-tx-2 hover:text-tx'}`}
                 >
                   {on && (
                     <motion.span
