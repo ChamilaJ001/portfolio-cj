@@ -128,6 +128,22 @@ export const projects: Project[] = [
     url: "https://keel-crm.netlify.app",
   },
   {
+    slug: "talmira",
+    name: "Talmira",
+    year: "2026",
+    description:
+      "5 Start hotel website for a luxury resort in Sri Lanka, with booking and a virtual tour.",
+    tags: ["Website"],
+    categories: ["web"],
+    coverBg: "#2a1a10",
+    cover: {
+      kind: "image",
+      src: "/projects/talmira.png",
+      alt: "Talmira hotel website home page",
+    },
+    url: "https://talmira.netlify.app/",
+  },
+  {
     slug: "heyday",
     name: "Heyday",
     year: "2026",
@@ -144,22 +160,6 @@ export const projects: Project[] = [
     url: "https://heyday-events.netlify.app/",
   },
   {
-    slug: "laurel-vale",
-    name: "Laurel & Vale",
-    year: "2026",
-    description:
-      "Premium real estate website for an Australian agency, with listings, advanced filters and map search.",
-    tags: ["Website", "Real estate"],
-    categories: ["web"],
-    coverBg: "#13241a",
-    cover: {
-      kind: "image",
-      src: "/projects/laurel-vale.png",
-      alt: "Laurel and Vale real estate home page",
-    },
-    url: "https://laurel-vale.netlify.app/",
-  },
-  {
     slug: "tessera",
     name: "Tessera",
     year: "2026",
@@ -174,6 +174,22 @@ export const projects: Project[] = [
       alt: "Tessera finance overview in dark mode",
     },
     url: "https://tessera-agents.netlify.app",
+  },
+  {
+    slug: "laurel-vale",
+    name: "Laurel & Vale",
+    year: "2026",
+    description:
+      "Premium real estate website for an Australian agency, with listings, advanced filters and map search.",
+    tags: ["Website", "Real estate"],
+    categories: ["web"],
+    coverBg: "#13241a",
+    cover: {
+      kind: "image",
+      src: "/projects/laurel-vale.png",
+      alt: "Laurel and Vale real estate home page",
+    },
+    url: "https://laurel-vale.netlify.app/",
   },
   {
     slug: "conduit",
