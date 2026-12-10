@@ -160,6 +160,22 @@ export const projects: Project[] = [
     url: "https://heyday-events.netlify.app/",
   },
   {
+    slug: "altrio-lms",
+    name: "Altrio LMS",
+    year: "2026",
+    description:
+      "A modern learning management system for a training company, with courses, quizzes and a dashboard.",
+    tags: ["Dashboard"],
+    categories: ["dash"],
+    coverBg: "#1b2114",
+    cover: {
+      kind: "image",
+      src: "/projects/altrio-lms.jpg",
+      alt: "Altrio LMS dashboard in dark mode",
+    },
+    url: "https://altrio-lms.netlify.app",
+  },
+  {
     slug: "tessera",
     name: "Tessera",
     year: "2026",
